@@ -27,7 +27,7 @@ Antes de começarmos, vamos entender as peças desse quebra-cabeça:
 *   **Instale o ADK e as Skills:** No seu terminal, rode os comandos para trazer a base do framework e o mapa de referências:
     ```bash
     pip install google-adk
-    npx skills add google/adk-docs/skills -y -g
+    uvx google-agents-cli setup
     ```
 
 ### 2. Scaffold: Criando a Base do Agente
@@ -58,7 +58,7 @@ Para que seu agente "pense", ele precisa de uma chave do Gemini.
 ### 4. A Magia da Refatoração
 
 Agora vamos elevar o nível! Peça ao Antigravity:  
-💬 *"Refatore o meu agente inicial para integrar o MCP remoto do github, garantindo que você use o tipo de transporte **StreamableHTTP**. Além disso, mude o prompt e a instrução dizendo que eu quero que ele seja um agente que gerencia meu portfólio no github, utilizando este MCP do Github para as funcionalidades. Busque nas skills e libs como fazer."*
+💬 *"Refatore o meu agente inicial para integrar o MCP remoto do github que possui acesso por essa  url https://api.githubcopilot.com/mcp/, garantindo que você use o tipo de transporte **StreamableHTTP** e no headers precisamos passar o token do github.. Além disso, mude o prompt e a instrução dizendo que eu quero que ele seja um agente que gerencia meu portfólio no github, utilizando este MCP do Github para as funcionalidades. Busque nas skills e libs como fazer."*
 
 > **O que acontece:** O Antigravity investiga as `skills` locais do ADK, encontra a classe `StreamableHTTPConnectionParams` e refatora seu código automaticamente!
 
